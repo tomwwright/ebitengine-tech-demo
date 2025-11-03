@@ -1,7 +1,6 @@
 package tiled
 
 import (
-	"image"
 	"time"
 
 	"github.com/tomwwright/ebitengine-tech-demo/components/collision"
@@ -16,7 +15,7 @@ import (
 
 type Tiled struct {
 	tilemap      *tiled.Map
-	tilesets     map[string]image.Image
+	tilesets     map[string]*ebiten.Image
 	interactions *yaml.Interactions
 }
 
@@ -47,14 +46,13 @@ func (t *Tiled) Tiles() (tiles []tilemap.Tile) {
 	tiles = make([]tilemap.Tile, n)
 
 	for _, tileset := range t.tilemap.Tilesets {
-
 		for i := range uint32(tileset.TileCount) {
 			gid := tileset.FirstGID + uint32(i) - 1
 			tiledTile, _ := tileset.GetTilesetTile(i)
 
 			var tile tilemap.Tile
 			if tiledTile == nil {
-				img := ebiten.NewImageFromImage(ebiten.NewImageFromImage(t.tilesets[tileset.Name]).SubImage(tileset.GetTileRect(i)))
+				img := t.imageFromTilesetImage(tileset, i)
 				tile = tilemap.Tile{
 					Animation: tilemap.Animation{
 						Frames: []tilemap.Frame{
@@ -78,17 +76,15 @@ func (t *Tiled) Tiles() (tiles []tilemap.Tile) {
 				frames := []tilemap.Frame{}
 				if tiledTile.Animation != nil {
 					for _, frame := range tiledTile.Animation {
-
-						img := ebiten.NewImageFromImage(ebiten.NewImageFromImage(t.tilesets[tileset.Name]).SubImage(tileset.GetTileRect(frame.TileID)))
+						img := t.imageFromTilesetImage(tileset, frame.TileID)
 						duration := time.Duration(frame.Duration * uint32(time.Millisecond))
-
 						frames = append(frames, tilemap.Frame{
 							Image:    img,
 							Duration: duration,
 						})
 					}
 				} else {
-					img := ebiten.NewImageFromImage(ebiten.NewImageFromImage(t.tilesets[tileset.Name]).SubImage(tileset.GetTileRect(tiledTile.ID)))
+					img := t.imageFromTilesetImage(tileset, tiledTile.ID)
 					frames = append(frames, tilemap.Frame{
 						Image: img,
 					})
@@ -119,7 +115,7 @@ func (t *Tiled) Animations() (animations []tilemap.Animation) {
 				if name != "" {
 					frames := []tilemap.Frame{}
 					for _, frame := range tile.Animation {
-						img := ebiten.NewImageFromImage(ebiten.NewImageFromImage(t.tilesets[tileset.Name]).SubImage(tileset.GetTileRect(frame.TileID)))
+						img := t.imageFromTilesetImage(tileset, frame.TileID)
 						duration := time.Duration(frame.Duration * uint32(time.Millisecond))
 
 						frames = append(frames, tilemap.Frame{
@@ -183,4 +179,9 @@ func (t *Tiled) Layers() []tilemap.Layer {
 		})
 	}
 	return layers
+}
+
+func (t *Tiled) imageFromTilesetImage(tileset *tiled.Tileset, id uint32) *ebiten.Image {
+	tilesetImage := t.tilesets[tileset.Name]
+	return tilesetImage.SubImage(tileset.GetTileRect(id)).(*ebiten.Image)
 }

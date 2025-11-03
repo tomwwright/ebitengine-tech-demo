@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"path/filepath"
 
+	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/tomwwright/ebitengine-tech-demo/interactions/yaml"
 
 	"github.com/lafriks/go-tiled"
@@ -82,7 +83,7 @@ func (l *loader) loadTilemap(data *Tiled) error {
 }
 
 func (l *loader) loadTilesets(data *Tiled) error {
-	data.tilesets = map[string]image.Image{}
+	data.tilesets = map[string]*ebiten.Image{}
 	dir := filepath.Dir(l.Filename)
 	for _, ts := range data.tilemap.Tilesets {
 		filename := dir + "/" + ts.Image.Source
@@ -97,7 +98,7 @@ func (l *loader) loadTilesets(data *Tiled) error {
 		if err != nil {
 			return fmt.Errorf("error decoding tileset image file: %w", err)
 		}
-		data.tilesets[ts.Name] = img
+		data.tilesets[ts.Name] = ebiten.NewImageFromImage(img)
 
 	}
 	return nil
