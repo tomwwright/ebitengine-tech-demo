@@ -1,3 +1,7 @@
+definitions:
+  disappointing_father_post_message: &disappointing_father_post_message
+    dialogue:
+      text:
 interactions:
   mushroom:
     - dialogue:
@@ -44,6 +48,82 @@ interactions:
   person_sick_grandpa:
     - dialogue:
         text: ...
+  disappointed_son:
+    - dialogue:
+        text: My father makes me feel all alone, but I don't know how to tell him.
+    - dialogue:
+        text: What's the point? He doesn't listen anyway...
+    - dialogue:
+        text: I wrote him a letter, finally saying how I feel, but I lost it...
+    - when:
+        conditions:
+          - state:
+              key: has_lost_letter
+              value: 1
+        steps:
+          - dialogue:
+              text: Oh, you found my letter!
+          - dialogue:
+              text: Do you think... you could give it to my father? He's in the shop.
+  disappointing_father:
+    - when:
+        conditions:
+          - state:
+              key: has_delivered_lost_letter
+              value: 1
+        steps:
+          - &disappointing_father_post_message_1
+            dialogue:
+              text: I think maybe I have a lot of things to think about...
+          - dialogue:
+              text: Thanks. I hope the chest had something good in it.
+        else:
+          - dialogue:
+              text: My son is all whine, whine, whine. He needs to toughen up!
+          - when:
+              conditions:
+                - state:
+                    key: has_lost_letter
+                    value: 1
+              steps:
+                - dialogue:
+                    text: Hmm? You have something for me... A letter?
+                - dialogue:
+                    text: ... ... ...
+                - state:
+                    key: has_delivered_lost_letter
+                    action: true
+                - *disappointing_father_post_message_1
+                - dialogue:
+                    text: Here, have this key as a thank you - it is to a chest over there.
+                - dialogue:
+                    text: Received a small, silver key.
+  lost_letter:
+    - dialogue:
+        text: It is a letter from a son to his father. The honesty is challenging but sincere.
+    - state:
+        key: has_lost_letter
+        action: true
+    - despawn:
+        name: self
+  chest_lost_letter:
+    - dialogue:
+        text: The chest is locked with a small, silver lock.
+    - when:
+        conditions:
+          - state:
+              key: has_delivered_lost_letter
+              value: 1
+        steps:
+          - dialogue:
+              text: The small, silver key unlocked the chest!
+          - dialogue:
+              text: The chest had a coin in it!
+          - state:
+              key: has_coin
+              action: increment
+          - despawn:
+              name: self
 triggers:
   test:
     - dialogue:
@@ -152,5 +232,5 @@ triggers:
     - movement:
         direction: down
         distance: 2
-
-  
+    - dialogue:
+        text: Ok, that's far enough.

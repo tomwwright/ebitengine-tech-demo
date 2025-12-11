@@ -12,3 +12,10 @@
 - [ ] Web hosting
   - [x] Touch inputs
 - [x] Audio
+
+
+https://tallbeard.itch.io/music-loop-bundle
+
+https://www.youtube.com/watch?v=tTdjyGgCQEM&list=PLorwxKPZJphyI8AH5Cm6dS-_Wqz6HWPr7&index=1
+
+https://sfxr.me/
