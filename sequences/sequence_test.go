@@ -28,10 +28,7 @@ func MockSequence() ([]*MockRunnable, sequences.Sequence) {
 	}
 
 	for _, m := range mocks {
-		m.On("Run", mock.Anything).Run(func(args mock.Arguments) {
-			done := args.Get(1).(func())
-			done()
-		})
+		m.On("Run", mock.Anything) // MockRunnable.Run invokes done itself
 	}
 
 	return mocks, sequences.Sequence{

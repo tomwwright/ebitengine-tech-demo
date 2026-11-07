@@ -52,7 +52,7 @@ func NewGame() *Game {
 
 	err = scenes.LoadScene(world, scene)
 	if err != nil {
-		panic(fmt.Errorf("failed to load scene: %w", filename, err))
+		panic(fmt.Errorf("failed to load scene %s: %w", filename, err))
 	}
 
 	// tilemap, err := tilemap.LoadTilemap(files, filename)

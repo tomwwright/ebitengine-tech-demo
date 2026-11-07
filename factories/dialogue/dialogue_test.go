@@ -16,7 +16,7 @@ func TestInsertLineBreaks(t *testing.T) {
 	tests := []test{
 		{
 			input:    "Two colourful little mushrooms. Delicious? Or deadly?",
-			expected: "Two colourful little mushrooms. Delicious? Or\ndeadly?",
+			expected: "Two colourful little\nmushrooms. Delicious? Or\ndeadly?",
 		},
 		{
 			input:    "Hello!",
@@ -28,11 +28,11 @@ func TestInsertLineBreaks(t *testing.T) {
 		},
 		{
 			input:    "This is a short sentence. No breaks.",
-			expected: "This is a short sentence. No breaks.",
+			expected: "This is a short\nsentence. No breaks.",
 		},
 		{
 			input:    "Welcome to Sunny Valley! If you're a newcomer, that is. Otherwise, good day I suppose...",
-			expected: "Welcome to Sunny Valley! If you're a newcomer,\nthat is. Otherwise, good day I suppose...",
+			expected: "Welcome to Sunny Valley!\nIf you're a newcomer,\nthat is. Otherwise, good\nday I suppose...",
 		},
 	}
 

@@ -39,5 +39,5 @@ func (s *ZoomStep) Run(done sequences.Done) {
 	components.Target.SetValue(e, c)
 	components.Tween.Set(e, gween.New(float32(transform.LocalScale.X), float32(s.Zoom), 1.0, ease.InQuad))
 
-	fmt.Printf("ZoomStep: %d\n", s.Zoom)
+	fmt.Printf("ZoomStep: %f\n", s.Zoom)
 }

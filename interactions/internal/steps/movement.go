@@ -31,7 +31,7 @@ func (s *MovementStep) Run(done sequences.Done) {
 	case "right":
 		v = constants.Right
 	default:
-		panic(fmt.Errorf("invalid direction string: %s", s.Movement))
+		panic(fmt.Errorf("invalid direction string: %s", s.Movement.Direction))
 	}
 	v = v.MulScalar(float64(constants.TileSize * s.Distance))
 
